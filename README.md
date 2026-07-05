@@ -6,9 +6,17 @@ A 5-minute demo for solution engineers, customer success, and TSMs. Install Boos
 
 ## What you'll see
 
-This repo ships a small Node.js app with **224 tests**. Fourteen fail on purpose (a tax-rounding bug in `src/pricing.js`); the rest pass and flood the terminal with `✓` lines.
+This repo ships a small Node.js app with **224 tests**. Five fail on purpose (a tax-rounding bug in `src/pricing.js`); the other 219 pass and flood the terminal with `✓` lines.
 
-On a single `npm test` run, Boost compresses the output from **~31 KB to ~11 KB** (~**65%** fewer bytes, **~5,000** estimated tokens saved) while keeping every failure, stack trace, and summary line the agent needs to fix the bug.
+Measured with the real `boost` binary on this exact repo:
+
+| Test run | Raw output | With Boost | Reduction |
+|---|---:|---:|---:|
+| First run (5 failures) | 25.3 KB | 4.3 KB | **83%** |
+| After the fix (all green) | 21.8 KB | 0.3 KB | **99%** |
+| **Whole debug session** | **47.1 KB** | **4.6 KB** | **90% (~10,600 tokens saved)** |
+
+Boost keeps every failure, stack trace, and the `Test Files` / `Tests` / `Duration` summary — nothing an agent needs to fix the bug is dropped. On the failing run it even leaves a `boost retrieve <id>` marker, so the agent (or you) can pull back the full raw output on demand — compression is lossy to the model's context, never to the data.
 
 ## Prerequisites
 
@@ -130,11 +138,11 @@ git checkout -- src/pricing.js
 ## No agent handy? Compare manually
 
 ```bash
-npm test                 # raw — ~31 KB, ~7,800 tokens
-npm test 2>&1 | boost    # filtered — ~11 KB, ~2,800 tokens
+npm test                 # raw — ~25 KB
+npm test 2>&1 | boost    # filtered — ~4 KB (83% smaller)
 ```
 
-Boost keeps the 14 failing tests and the `Test Files` / `Tests` / `Duration` summary; it strips the ~210 passing `✓` lines.
+Boost keeps the 5 failing tests, their stack traces, and the `Test Files` / `Tests` / `Duration` summary; it strips the ~219 passing `✓` lines. Fix the bug and run it again — an all-green suite compresses by **99%**, down to 3 summary lines.
 
 ---
 
