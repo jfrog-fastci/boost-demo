@@ -1,5 +1,7 @@
 # Boost demo
 
+> **Org publish:** if `github.com/jfrog/boost-demo` is not live yet, see [ADMIN.md](ADMIN.md). Staging copy: `github.com/yahav-ohana/boost-demo`.
+
 A 5-minute demo for solution engineers, customer success, and TSMs. Install Boost, run a noisy Vitest suite in your coding agent, and watch Boost strip the noise before it hits the model — then prove it with `boost report -w`.
 
 ## What you'll see
