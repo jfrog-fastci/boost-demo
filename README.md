@@ -2,8 +2,6 @@
 
 Watch Boost cut the tokens a coding agent burns on noisy command output — in about 5 minutes.
 
-> **Note:** if `github.com/jfrog/boost-demo` isn't live yet, use `github.com/yahav-ohana/boost-demo` (see [ADMIN.md](ADMIN.md)).
-
 ## 1. Install Boost
 
 **macOS / Linux:**
@@ -23,7 +21,7 @@ Or grab it from **[boost.jfrog.com](https://boost.jfrog.com)**.
 ## 2. Clone this repo
 
 ```bash
-git clone https://github.com/jfrog/boost-demo.git
+git clone https://github.com/jfrog-fastci/boost-demo.git
 cd boost-demo
 npm install
 ```
@@ -52,8 +50,33 @@ boost report -w
 
 This opens a dashboard showing the tokens Boost saved, with a before/after of everything the agent ran.
 
+## 6. Reset for the next demo
+
+Boost's history (used by `boost report`) is a single local SQLite database,
+separate from this repo. Wipe it so the next run starts from zero:
+
+```bash
+boost uninstall -y            # removes agent hooks, .boost/ config, and the boost binary
+```
+
+`boost uninstall` intentionally leaves the history database alone (it's global,
+shared across every repo you've used Boost in). Delete it too for a truly clean slate:
+
+```bash
+# macOS
+rm -f ~/"Library/Application Support/boost/history.db"*
+
+# Linux
+rm -f ~/.local/share/boost/history.db*   # or $XDG_DATA_HOME/boost/history.db*
+
+# Windows (PowerShell)
+Remove-Item "$env:LOCALAPPDATA\boost\history.db*"
+```
+
+Reinstall with the command from [step 1](#1-install-boost) and you're back to a fresh Boost, with an empty `boost report`.
+
 ---
 
-**Run it again?** `git checkout -- src/pricing.js` resets the bug.
+**Run it again without a full reset?** `git checkout -- src/pricing.js` puts the bug back.
 
 **Want the numbers, a no-agent comparison, or CI setup?** See [DETAILS.md](DETAILS.md).
